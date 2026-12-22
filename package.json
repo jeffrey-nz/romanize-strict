@@ -1,0 +1,37 @@
+{
+  "name": "romanize-strict",
+  "version": "1.0.0",
+  "description": "Rule-based romanisers for Korean, Arabic, Hebrew, Russian and Ukrainian that return null instead of guessing when the text lacks what the rules need (unvowelled Arabic, unpointed Hebrew).",
+  "type": "module",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "exports": {
+    ".": { "types": "./index.d.ts", "default": "./index.js" },
+    "./korean": { "types": "./lib/korean.d.ts", "default": "./lib/korean.js" },
+    "./arabic": { "types": "./lib/arabic.d.ts", "default": "./lib/arabic.js" },
+    "./hebrew": { "types": "./lib/hebrew.d.ts", "default": "./lib/hebrew.js" },
+    "./russian": { "types": "./lib/russian.d.ts", "default": "./lib/russian.js" },
+    "./ukrainian": { "types": "./lib/ukrainian.d.ts", "default": "./lib/ukrainian.js" },
+    "./vowel-marks": { "types": "./lib/vowel-marks.d.ts", "default": "./lib/vowel-marks.js" },
+    "./package.json": "./package.json"
+  },
+  "files": ["index.js", "index.d.ts", "lib", "README.md", "LICENSE"],
+  "sideEffects": false,
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": ["romanization", "romanisation", "transliteration", "korean", "hangul", "arabic", "hebrew", "niqqud", "russian", "ukrainian", "cyrillic", "language-learning", "flashcards", "anki"],
+  "author": "Jeffrey Dick",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jeffrey-nz/romanize-strict.git"
+  },
+  "homepage": "https://github.com/jeffrey-nz/romanize-strict#readme",
+  "bugs": {
+    "url": "https://github.com/jeffrey-nz/romanize-strict/issues"
+  }
+}

@@ -1,0 +1,78 @@
+// Hebrew: pointed only, Israeli pronunciation. Every case that returns null is as
+// important as every case that returns a reading.
+
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import HebrewRomanizer, { romanize as he, canRomanize, HebrewRomanizer as Named } from 'romanize-strict/hebrew';
+
+const check = (what, got, want) => test(`he ${what}`, () => assert.equal(got(), want));
+
+// the sheva, which is the only real decision
+check('word-final sheva is silent: אַתְּ → at', () => he('אַתְּ'), 'at');
+check('sheva under dagesh is vocal: הַמְּנַהֶלֶת → hamenahelet', () => he('הַמְּנַהֶלֶת'), 'hamenahelet');
+check('word-initial sheva is vocal: תְּמָרִים → temarim', () => he('תְּמָרִים'), 'temarim');
+check('a middle sheva is silent: יִשְׁמֹר → yishmor', () => he('יִשְׁמֹר'), 'yishmor');
+
+// א and ע are silent, and a final ה is too
+check('אֲנִי → ani', () => he('אֲנִי'), 'ani');
+check('עֲבוֹדָה → avoda', () => he('עֲבוֹדָה'), 'avoda');
+check('תּוֹרָה → tora', () => he('תּוֹרָה'), 'tora');
+check('הִיא → hi', () => he('הִיא'), 'hi');
+
+// The vav is itself a vowel half the time. These words carry no niqqud on any consonant at
+// all — their only vowel is the shuruk, a dagesh inside the vav — and must not be refused.
+check('הוּא → hu', () => he('הוּא'), 'hu');
+check('רוּת → rut', () => he('רוּת'), 'rut');
+check('מוּל → mul', () => he('מוּל'), 'mul');
+check('שָׁלוֹם → shalom (holam male)', () => he('שָׁלוֹם'), 'shalom');
+check('וְרוּת → verut (a vav that opens the word is a consonant)', () => he('וְרוּת'), 'verut');
+
+// gershayim is inside a word, not a break in it
+check('דּוֹ״ח → dokh', () => he('דּוֹ״ח'), 'dokh');
+check('הַדּוֹ״ח → hadokh', () => he('הַדּוֹ״ח'), 'hadokh');
+
+// A geresh is a sound, and the keyboard's quote marks are the real marks: typed text
+// writes them with ' and ", a bound prefix stands alone before a hyphen, and a geresh
+// changes the letter's sound.
+check("צֶ'ק (typed apostrophe) → chek, not tsek", () => he("צֶ'ק"), 'chek');
+check('צ׳ֶק (geresh before the vowel) → chek', () => he('צ׳ֶק'), 'chek');
+check('ג׳ִינְס → jins', () => he('ג׳ִינְס'), 'jins');
+check("צֶ'ק-אִין → chek-in (a hyphen keeps both halves)", () => he("צֶ'ק-אִין"), 'chek-in');
+check('דַּ"שׁ (typed gershayim) → dash', () => he('דַּ"שׁ'), 'dash');
+check('a quote mark around a word is still a quote mark', () => he('"שָׁלוֹם"'), '"shalom"');
+check('a bound prefix written alone keeps its vowel: לְ- → le-', () => he('מַגִּיעַ לְ-'), 'magia le-');
+check('a doubled yod is one y: בְּלַיְיב → belayv', () => he('בְּלַיְיב'), 'belayv');
+check('a lone letter with no vowel is still refused', () => he('ל'), null);
+
+// the dagesh chooses the plosive and never doubles
+check('בּ is b and ב is v', () => [he('בּוֹא'), he('אָב')].join('/'), 'bo/av');
+check('אַתָּה → ata, not attah', () => he('אַתָּה'), 'ata');
+check('שׂ (sin dot) is s, not sh', () => he('עֶשֶׂר'), 'eser');
+
+// a maqaf joins two words and is written as a hyphen
+check('a maqaf becomes a hyphen: בֵּית־סֵפֶר → beyt-sefer',() => he('בֵּית־סֵפֶר'), 'beyt-sefer');
+
+// And what it refuses. Unpointed Hebrew has no vowels on the page: ספר is sefer, safar,
+// sapar or sfar.
+check('unpointed Hebrew is refused', () => he('שלום'), null);
+check('one unpointed word refuses the whole phrase', () => he('אֲנִי רוּת, שלום'), null);
+check('Latin text is refused', () => he('hello'), null);
+check('empty is refused', () => he(''), null);
+check('null is refused', () => he(null), null);
+check('undefined is refused', () => he(undefined), null);
+check('marks with no letter are refused', () => he('ָ'), null);
+
+check('canRomanize is true for pointed Hebrew', () => canRomanize('שָׁלוֹם'), true);
+check('canRomanize is false for unpointed Hebrew', () => canRomanize('שלום'), false);
+check('canRomanize is false for Latin', () => canRomanize('hello'), false);
+check('canRomanize is false for empty', () => canRomanize(''), false);
+
+test('he the class is the default export and a named one', () => {
+  assert.equal(HebrewRomanizer, Named);
+  assert.equal(HebrewRomanizer.romanize('שָׁלוֹם'), 'shalom');
+  assert.equal(HebrewRomanizer.canRomanize('שלום'), false);
+});
+
+// The documented limits.
+check('limit: qamats qatan is read a (כָּל is said kol)', () => he('כָּל'), 'kal');
+check('limit: a furtive patach is written after its consonant (רוּחַ is said ruakh)', () => he('רוּחַ'), 'rukha');
