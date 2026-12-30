@@ -1,6 +1,6 @@
 {
   "name": "romanize-strict",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Rule-based romanisers for Korean, Arabic, Hebrew, Russian and Ukrainian that return null instead of guessing when the text lacks what the rules need (unvowelled Arabic, unpointed Hebrew).",
   "type": "module",
   "main": "index.js",
