@@ -73,6 +73,18 @@ test('he the class is the default export and a named one', () => {
   assert.equal(HebrewRomanizer.canRomanize('שלום'), false);
 });
 
+// A furtive patach: under a final ח, ע or הּ, and said before it. Only there.
+check('a patach under a final ח comes first: רוּחַ → ruakh', () => he('רוּחַ'), 'ruakh');
+check('לוּחַ → luakh', () => he('לוּחַ'), 'luakh');
+check('שָׂמֵחַ → sameakh', () => he('שָׂמֵחַ'), 'sameakh');
+check('a final הּ: גָּבוֹהַּ → gavoah', () => he('גָּבוֹהַּ'), 'gavoah');
+check('a final ע is silent, so the vowel is what is left: שׁוֹמֵעַ → shomea', () => he('שׁוֹמֵעַ'), 'shomea');
+check('in every word of a phrase: רוּחַ־קָדִים → ruakh-kadim', () => he('רוּחַ־קָדִים'), 'ruakh-kadim');
+check('a patach mid-word follows its letter: נַחַל → nakhal', () => he('נַחַל'), 'nakhal');
+check('...and at the start of one: חַם → kham', () => he('חַם'), 'kham');
+check('a final ח with no patach of its own: שָׁלַח → shalakh', () => he('שָׁלַח'), 'shalakh');
+check('a final patach under another letter follows it: בַּת, שֶׁלַּ → bat, shela', () => [he('בַּת'), he('שֶׁלַּ')].join('/'), 'bat/shela');
+check('a lone חַ is not the end of anything: חַ → kha', () => he('חַ'), 'kha');
+
 // The documented limits.
 check('limit: qamats qatan is read a (כָּל is said kol)', () => he('כָּל'), 'kal');
-check('limit: a furtive patach is written after its consonant (רוּחַ is said ruakh)', () => he('רוּחַ'), 'rukha');

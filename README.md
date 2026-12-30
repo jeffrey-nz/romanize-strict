@@ -237,8 +237,7 @@ the name of God.
 
 **Hebrew.** Only pointed text. Qamats qatan is read `a` (כָּל comes out `kal`, not
 `kol`). Stress is not marked, because Hebrew does not write it. The sheva is decided by
-four rules that cover common vocabulary, not the full classical set. A furtive patach
-is written after its consonant (רוּחַ comes out `rukha`, not `ruakh`).
+four rules that cover common vocabulary, not the full classical set.
 
 **Russian.** BGN/PCGN with its diacritics and apostrophes dropped, so ъ and ь vanish and
 мать and мат both come out `mat`. ё after ж ч ш щ is `o`, which departs from the letter
