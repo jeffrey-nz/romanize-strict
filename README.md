@@ -92,7 +92,7 @@ and Arabic punctuation.
 ### Hebrew
 
 ```js
-romanize('שָׁלוֹם, מַה שְּׁלוֹמְךָ?', 'he');   // 'shalom, ma shelomkha?'
+romanize('שָׁלוֹם, מַה שְּׁלוֹמְךָ?', 'he');   // 'shalom, ma shlomkha?'
 romanize('תּוֹדָה רַבָּה', 'he');              // 'toda raba'
 romanize('שלום', 'he');                      // null
 ```
@@ -100,7 +100,7 @@ romanize('שלום', 'he');                      // null
 This follows Israeli speech, not an academic scheme: א and ע are silent, ח and כ are
 both `kh`, a dagesh chooses b/k/p over v/kh/f and never doubles, and a final ה is silent.
 Geresh sounds (ג׳ `j`, צ׳ `ch`, ז׳ `zh`) are read, including when typed with an
-apostrophe.
+apostrophe. A sheva is `e` only where it is said: זְמַן is `zman`, יְלָדִים is `yeladim`.
 
 ### Russian
 
@@ -235,9 +235,12 @@ appear, with no pausal forms beyond tāʾ marbūṭa. The article after a word e
 vowel is still written `al-`. Only two unvowelled words are looked up, لا and الآن, and
 the name of God.
 
-**Hebrew.** Only pointed text. Qamats qatan is read `a` (כָּל comes out `kal`, not
-`kol`). Stress is not marked, because Hebrew does not write it. The sheva is decided by
-four rules that cover common vocabulary, not the full classical set.
+**Hebrew.** Only pointed text. Qamats qatan is read `o` only where it is certain:
+before a hataf qamats (צָהֳרַיִם), where the text uses the separate mark U+05C7, and in a
+short list of common words (כָּל `kol`, חָכְמָה `khokhma`). Elsewhere it is read `a`, so
+עָמְקוֹ comes out `amko`, not `omko`. Stress is not marked, because Hebrew does not write
+it. The sheva follows everyday Israeli speech, not the classical rules. An opening בְּ or כְּ
+is taken as the prefix `be-` or `ke-` except in a short list of words (כְּבָר `kvar`).
 
 **Russian.** BGN/PCGN with its diacritics and apostrophes dropped, so ъ and ь vanish and
 мать and мат both come out `mat`. ё after ж ч ш щ is `o`, which departs from the letter

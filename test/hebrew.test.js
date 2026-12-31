@@ -9,8 +9,8 @@ const check = (what, got, want) => test(`he ${what}`, () => assert.equal(got(), 
 
 // the sheva, which is the only real decision
 check('word-final sheva is silent: אַתְּ → at', () => he('אַתְּ'), 'at');
-check('sheva under dagesh is vocal: הַמְּנַהֶלֶת → hamenahelet', () => he('הַמְּנַהֶלֶת'), 'hamenahelet');
-check('word-initial sheva is vocal: תְּמָרִים → temarim', () => he('תְּמָרִים'), 'temarim');
+check('sheva after the article is vocal under a sonorant: הַמְּנַהֶלֶת → hamenahelet', () => he('הַמְּנַהֶלֶת'), 'hamenahelet');
+check('a sheva on an opening ת is vocal: תְּמָרִים → temarim', () => he('תְּמָרִים'), 'temarim');
 check('a middle sheva is silent: יִשְׁמֹר → yishmor', () => he('יִשְׁמֹר'), 'yishmor');
 
 // א and ע are silent, and a final ה is too
@@ -86,5 +86,81 @@ check('a final ח with no patach of its own: שָׁלַח → shalakh', () => he
 check('a final patach under another letter follows it: בַּת, שֶׁלַּ → bat, shela', () => [he('בַּת'), he('שֶׁלַּ')].join('/'), 'bat/shela');
 check('a lone חַ is not the end of anything: חַ → kha', () => he('חַ'), 'kha');
 
+// The sheva is e only where Israeli speech says it.
+for (const [word, latin] of [
+  ['זְמַן', 'zman'],
+  ['שְׁתַּיִם', 'shtayim'],
+  ['סְלִיחָה', 'slikha'],
+  ['צְרִיכִים', 'tsrikhim'],
+  ['פְּעָמִים', 'peamim'],
+  ['שְׁאֵלָה', 'sheela'],
+  ['יְלָדִים', 'yeladim'],
+  ['מְדַבְּרִים', 'medabrim'],
+  ['בְּסֵדֶר', 'beseder'],
+  ['כְּבָר', 'kvar'],
+  ['כְּמוֹ', 'kmo'],
+  ['כְּשֶׁאֲנִי', 'kesheani'],
+  ['הַזְּמַן', 'hazman'],
+  ['הַמְּכוֹנָה', 'hamekhona'],
+  ['הַיְּלָדִים', 'hayeladim'],
+  ['הַבְּעָיָה', 'habeaya'],
+  ['שֶׁהַזְּרִימָה', 'shehazrima'],
+  ['שֶׁלְּךָ', 'shelkha'],
+  ['תִּכְתְּבִי', 'tikhtevi'],
+  ['יִשְׁמְרוּ', 'yishmeru'],
+  ['דִּבְּרוּ', 'dibru'],
+  ['הִתְפַּלְּלוּ', 'hitpalelu'],
+  ['אֶסְפְּרֶסוֹ', 'espreso'],
+  ['אַפְּלִיקַצְיָה', 'aplikatsya'],
+  ['וְאַתְּ', 'veat'],
+  ['טֶקְסְט', 'tekst'],
+  ['אַנְגְלִי', 'angli'],
+  ['הְיֶה', 'heye'],
+  ['הַמְחַבְּרִים', 'hamekhabrim'],
+  ['הַמְלָצָה', 'hamlatsa'],
+  ['מֵהַמְּחִיר', 'mehamekhir'],
+]) check(`${word} → ${latin}`, () => he(word), latin);
+
+// An opening shuruk is u, not v.
+for (const [word, latin] of [
+  ['וּמַיִם', 'umayim'],
+  ['וּזְמַן', 'uzman'],
+  ['וּבְיוֹם', 'uveyom'],
+  ['וּלְהַצְלָחָה', 'ulehatslakha'],
+  ['וְעֶרֶב', 'veerev'],
+]) check(`${word} → ${latin}`, () => he(word), latin);
+
+// The ending ־ָיו is av, and doubled or dotted yods and vavs.
+for (const [word, latin] of [
+  ['עָלָיו', 'alav'],
+  ['בָּנָיו', 'banav'],
+  ['אִימֵייל', 'imeyl'],
+  ['יֵינוֹת', 'yeynot'],
+  ['מִייָּד', 'miyad'],
+  ['צִיּוּד', 'tsiyud'],
+  ['קְנִיּוֹת', 'kniyot'],
+  ['אַוָּוז', 'avaz'],
+  ['וָו', 'vav'],
+]) check(`${word} → ${latin}`, () => he(word), latin);
+
+// Qamats qatan where it is certain; a plain qamats stays a.
+for (const [word, latin] of [
+  ['כָּל', 'kol'],
+  ['בְּכָל', 'bekhol'],
+  ['מִכָּל', 'mikol'],
+  ['הַתָּכְנִית', 'hatokhnit'],
+  ['חָכְמָה', 'khokhma'],
+  ['חָפְשִׁי', 'khofshi'],
+  ['אָזְנַיִם', 'oznayim'],
+  ['צָהֳרַיִם', 'tsohorayim'],
+  ['שָׁרָשִׁים', 'shorashim'],
+  ['אָמְרָה', 'amra'],
+  ['הָיְתָה', 'hayta'],
+  ['אָכַל', 'akhal'],
+  ['מֵכָל', 'mekhal'],
+]) check(`${word} → ${latin}`, () => he(word), latin);
+
+check('the text\'s own qamats qatan mark (U+05C7) is o', () => he('ע\u05C7מְקוֹ'), 'omko');
+
 // The documented limits.
-check('limit: qamats qatan is read a (כָּל is said kol)', () => he('כָּל'), 'kal');
+check('limit: a qamats qatan outside the list is read a (עָמְקוֹ is said omko)', () => he('עָמְקוֹ'), 'amko');
