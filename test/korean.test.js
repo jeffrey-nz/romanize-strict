@@ -40,6 +40,12 @@ const CASES = [
   ['닫히다', 'dachida', 'ㄷ + 히 is chi'],
   ['밝히다', 'balkida', 'ㄺ + ㅎ: the ㄹ stays, ㄱ + ㅎ is k'],
   ['전화', 'jeonhwa', 'after ㄴ the h stays'],
+  ['묵호', 'mukho', 'the noun keeps h after k'],
+  ['집현전', 'jiphyeonjeon', 'the noun keeps h after p'],
+  ['오죽헌', 'ojukheon', 'the noun keeps h inside a longer name'],
+  ['북한산', 'bukhansan', 'the mountain name keeps h'],
+  ['잡혀', 'japyeo', 'the verb still merges ㅂ and ㅎ'],
+  ['묵호(墨湖), 잡혀!', 'mukho, japyeo!', 'the exception applies to one run after gloss removal'],
 
   // palatalisation and neutralisation
   ['굳이', 'guji', 'ㄷ before 이 is j'],
@@ -105,8 +111,4 @@ test('ko the class is the default export and a named one', () => {
 // The documented limits: each needs the word's structure, which the spelling does not carry.
 test('ko limit: the ㄴ of a compound join is not inserted (꽃잎 is said kkonnip)', () => {
   assert.equal(romanize('꽃잎'), 'kkochip');
-});
-
-test('ko limit: h is not kept in a noun after k, t, p (묵호 is written Mukho)', () => {
-  assert.equal(romanize('묵호'), 'muko');
 });
