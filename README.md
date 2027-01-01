@@ -224,9 +224,10 @@ depends on knowing the word, they do not have it.
 **Korean.** Three things need the word's structure, which the spelling does not carry.
 Tensification is not written in the Revised Romanization anyway (학교 is `hakgyo`). The
 ㄴ inserted where a compound joins is not added (꽃잎 comes out `kkochip`, not
-`kkonnip`). The exception that keeps `h` in a noun after k, t, p is not applied (묵호
-comes out `muko`, not `Mukho`). Sound changes stop at a space. Names are not
-capitalised.
+`kkonnip`). The exception that keeps `h` in a noun after k, t, p applies only to a
+short list of whole words: 묵호 `mukho`, 집현전 `jiphyeonjeon`, 오죽헌 `ojukheon`
+and 북한산 `bukhansan`. Other words still follow the sound rules (잡혀 `japyeo`).
+Sound changes stop at a space. Names are not capitalised.
 
 **Arabic.** Only fully vowelled text. A word counts as vowelled when it carries at least
 one short vowel, so a partly vowelled word is read from the marks it has: use
